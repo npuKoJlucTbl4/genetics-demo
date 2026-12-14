@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bdo074qwqoldv"]
+
+[ext_resource type="Shader" uid="uid://cn28m88hp8mvp" path="res://body.gdshader" id="1_2i6y6"]
+[ext_resource type="Script" uid="uid://d0asi10mw781" path="res://body.gd" id="1_in4ii"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+render_priority = 0
+shader = ExtResource("1_2i6y6")
+shader_parameter/color = Color(1, 1, 1, 1)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=2009713361]
+lock_rotation = true
+script = ExtResource("1_in4ii")
+impulse_strength = 4.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=736211518]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=192251303]
+material = SubResource("ShaderMaterial_g4v7s")

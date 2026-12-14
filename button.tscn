@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dcf2v6d5uu1dy"]
+
+[ext_resource type="Script" uid="uid://b63ffycvvdpv0" path="res://button.gd" id="1_n4tde"]
+[ext_resource type="Texture2D" uid="uid://b60frmpdbn0dd" path="res://black_leather.png" id="1_r04n3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_texture = ExtResource("1_r04n3")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 2.002716, 1)
+
+[node name="Node3D" type="Node3D" unique_id=464607754]
+script = ExtResource("1_n4tde")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1224763034]
+size = Vector3(2, 0.1, 2)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=1797932220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+size = Vector3(1.8, 0.1, 1.8)
+material = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1422727744]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1158346957]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0)
+shape = SubResource("BoxShape3D_g4v7s")
